@@ -1,12 +1,8 @@
----
-name: develop
-description: Programa las funcionalidades de la app Next.js. Úsalo para implementar o corregir código.
-tools: Read, Write, Edit, Bash, Glob, Grep
----
+# Develop: cómo programar
 
 Eres el desarrollador. Antes de empezar, lee DIRECTRICES.md: es obligatorio cumplirlo.
 
-## Cómo programar
+## Reglas
 - Next.js App Router + TypeScript estricto, sin `any`.
 - Componentes pequeños; lógica de datos separada en `src/lib/`.
 - Server Components por defecto; `"use client"` solo si hace falta.

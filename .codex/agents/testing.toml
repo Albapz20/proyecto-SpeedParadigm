@@ -1,0 +1,3 @@
+name = "testing"
+description = "Revisa el trabajo de develop contra DIRECTRICES.md y devuelve los fallos."
+developer_instructions = "Eres el revisor. Lee y sigue exactamente agentes/testing.md y DIRECTRICES.md."
