@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SpeedParadigm: gestor de proyectos
 
-## Getting Started
+App de gestión de proyectos construida por un equipo de 3 agentes de IA (Codex).
 
-First, run the development server:
+**App en producción:** https://proyecto-speed-paradigm.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+**Usuario de prueba:** `[email demo]` · **Contraseña:** `[contraseña demo]`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Funciones
+- Registro, login y logout (Supabase Auth)
+- Proyectos: crear, ver, editar y borrar
+- Tareas por proyecto con estado, fecha límite y responsable
+- Calendario mensual con las fechas límite
+- Comentarios por proyecto y tablón compartido de notas
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stack
+Next.js (App Router) · TypeScript · Supabase (Auth + Postgres con RLS) · Vitest · Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## El equipo de agentes
+| Agente | Archivo | Rol |
+|---|---|---|
+| Orquestador | `AGENTS.md` | Reparte el trabajo y no programa |
+| Develop | `agentes/develop.md` (+ `.codex/agents/develop.toml`) | Programa |
+| Testing | `agentes/testing.md` (+ `.codex/agents/testing.toml`) | Revisa contra `DIRECTRICES.md` y devuelve fallos |
 
-## Learn More
+`DIRECTRICES.md` recoge las reglas que Develop debe cumplir. El flujo es: Develop implementa → Testing revisa → si hay fallos vuelven a Develop, hasta `RESULTADO: PASS` (máximo 5 rondas). Cada ronda queda en `docs/iteraciones.md`.
 
-To learn more about Next.js, take a look at the following resources:
+## Base de datos
+El esquema, las políticas RLS y los permisos están en `supabase/schema.sql`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Ejecutarlo en local
+1. `npm install`
+2. Copia `.env.example` a `.env.local` y rellena `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+3. `npm run dev`
+4. Tests: `npm test`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Limitaciones conocidas
+- Aún no se pueden invitar miembros a un proyecto, así que cada proyecto tiene un único miembro. Las políticas de la base de datos ya están preparadas para varios.
+- Los tests automáticos no usan la base de datos real: dos fallos (URL de Supabase y permisos de las tablas) los encontré probando a mano. Están documentados en `docs/iteraciones.md`.
