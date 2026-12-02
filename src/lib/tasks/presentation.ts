@@ -11,3 +11,7 @@ export function getAssigneeLabel(assigneeId: string | null, currentUserId: strin
   if (!assigneeId) return "Sin asignar";
   return assigneeId === currentUserId ? "Tú" : "Otro miembro";
 }
+
+export function getTaskStatusSelectKey(taskId: string, status: TaskStatus): string {
+  return `${taskId}-${status}`;
+}

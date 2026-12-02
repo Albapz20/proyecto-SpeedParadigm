@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import type { TaskStatus } from "@/lib/tasks/validation";
-import { getAssigneeLabel, getTaskFormDefaults } from "@/lib/tasks/presentation";
+import { getAssigneeLabel, getTaskFormDefaults, getTaskStatusSelectKey } from "@/lib/tasks/presentation";
 import { changeTaskStatus, createTask, deleteTask, updateTask } from "./task-actions";
 import type { TaskActionState } from "./task-actions";
 
@@ -41,7 +41,7 @@ function TaskItem({ task, members, projectId, currentUserId }: { task: Task; mem
   const [deleteState, deleteAction] = useActionState(deleteTask, null);
   return <li className="rounded-lg border p-4">
     <div className="flex flex-wrap items-start justify-between gap-4"><div><h3 className="font-semibold">{task.title}</h3><p className="mt-1 text-sm text-zinc-600">Estado: {task.status.replace("_", " ")} · Fecha límite: {task.due_date ?? "Sin fecha"} · Responsable: {getAssigneeLabel(task.assignee_id, currentUserId)}</p></div>
-      <form action={statusAction} className="flex items-end gap-2"><input type="hidden" name="project_id" value={projectId} /><input type="hidden" name="task_id" value={task.id} /><div><label htmlFor={`status-${task.id}`} className="mb-1 block text-sm">Cambiar estado</label><select id={`status-${task.id}`} name="status" defaultValue={getTaskFormDefaults(task).status} className="rounded border px-2 py-2"><option value="pendiente">Pendiente</option><option value="en_curso">En curso</option><option value="hecha">Hecha</option></select></div><SubmitButton label="Actualizar" pendingLabel="Actualizando..." /></form>
+      <form action={statusAction} className="flex items-end gap-2"><input type="hidden" name="project_id" value={projectId} /><input type="hidden" name="task_id" value={task.id} /><div><label htmlFor={`status-${task.id}`} className="mb-1 block text-sm">Cambiar estado</label><select key={getTaskStatusSelectKey(task.id, task.status)} id={`status-${task.id}`} name="status" defaultValue={getTaskFormDefaults(task).status} className="rounded border px-2 py-2"><option value="pendiente">Pendiente</option><option value="en_curso">En curso</option><option value="hecha">Hecha</option></select></div><SubmitButton label="Actualizar" pendingLabel="Actualizando..." /></form>
     </div>
     <ErrorMessage state={statusState} />
     <details className="mt-4"><summary className="cursor-pointer text-sm font-medium underline">Editar tarea</summary><form action={editAction} className="mt-3 grid gap-3 sm:grid-cols-2"><TaskFields task={task} members={members} projectId={projectId} currentUserId={currentUserId} /><ErrorMessage state={editState} /><div className="sm:col-span-2"><SubmitButton label="Guardar tarea" /></div></form></details>

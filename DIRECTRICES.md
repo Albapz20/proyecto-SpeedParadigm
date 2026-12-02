@@ -11,3 +11,4 @@
 9. Accesibilidad básica: labels en inputs, alt en imágenes, botones con texto.
 10. Sin `console.log` en el código final.
 11. La clave `service_role` de Supabase nunca se usa en el cliente ni se escribe en el repo.
+12. Todo texto tiene contraste suficiente sobre su fondo (mínimo 4.5:1) tanto en tema claro como oscuro
