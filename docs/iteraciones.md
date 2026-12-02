@@ -14,3 +14,5 @@
 - Paso 4 Calendario | Ronda 1 | Fallos: el estado vacío solo aparece si no hay tareas en ningún mes; debe depender del mes visible. | Resultado: FAIL
 - Paso 4 Calendario | Ronda 2 | Fallos: ninguno. | Resultado: PASS
 - Paso 4 Calendario visual | Ronda 1 | Fallos: ninguno. | Resultado: PASS
+- Paso 5 Comentarios y tablón | Ronda 1 | Fallos: el estado deshabilitado reduce el contraste del texto del botón por debajo de 4.5:1. | Resultado: FAIL
+- Paso 5 Comentarios y tablón | Ronda 2 | Fallos: ninguno. | Resultado: PASS
