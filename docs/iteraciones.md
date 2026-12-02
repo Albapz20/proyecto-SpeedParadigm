@@ -16,3 +16,6 @@
 - Paso 4 Calendario visual | Ronda 1 | Fallos: ninguno. | Resultado: PASS
 - Paso 5 Comentarios y tablón | Ronda 1 | Fallos: el estado deshabilitado reduce el contraste del texto del botón por debajo de 4.5:1. | Resultado: FAIL
 - Paso 5 Comentarios y tablón | Ronda 2 | Fallos: ninguno. | Resultado: PASS
+- Paso 6a Detalle de proyecto | Ronda 1 | Fallos: contraste insuficiente del texto heredado en tema claro. | Resultado: FAIL
+- Paso 6a Detalle de proyecto | Ronda 2 | Fallos: etiquetas de pestaña con contraste insuficiente en tema claro. | Resultado: FAIL
+- Paso 6a Detalle de proyecto | Ronda 3 | Fallos: ninguno. | Resultado: PASS

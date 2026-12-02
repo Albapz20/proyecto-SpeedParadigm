@@ -15,3 +15,13 @@ export function getAssigneeLabel(assigneeId: string | null, currentUserId: strin
 export function getTaskStatusSelectKey(taskId: string, status: TaskStatus): string {
   return `${taskId}-${status}`;
 }
+
+export const TASK_BOARD_COLUMNS: { status: TaskStatus; label: string }[] = [
+  { status: "pendiente", label: "Pendiente" },
+  { status: "en_curso", label: "En curso" },
+  { status: "hecha", label: "Hecha" },
+];
+
+export function getTaskMoveTargets(status: TaskStatus) {
+  return TASK_BOARD_COLUMNS.filter((column) => column.status !== status);
+}
