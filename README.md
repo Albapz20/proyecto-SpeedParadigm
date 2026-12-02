@@ -4,7 +4,7 @@ App de gestión de proyectos construida por un equipo de 3 agentes de IA (Codex)
 
 **App en producción:** https://proyecto-speed-paradigm.vercel.app
 
-**Usuario de prueba:** `[email demo]` · **Contraseña:** `[contraseña demo]`
+**Usuario de prueba:** `[demo@user.com]` · **Contraseña:** `[123456789]`
 
 ## Funciones
 - Registro, login y logout (Supabase Auth)
